@@ -1,0 +1,31 @@
+<div *ngIf="product" class="product-details-container">
+  <div class="product-card">
+    <div class="product-image">
+      <img [src]="product.imageUrl" [alt]="product.name" />
+    </div>
+
+    <div class="product-info">
+      <h2>{{ product.name }}</h2>
+      <p class="category">{{ product.category }}</p>
+      <p class="price">{{ product.price | currency:'INR':'symbol' }}</p>
+      <p class="rating">⭐ {{ product.rating }}/5</p>
+      <p class="description">{{ product.description }}</p>
+    </div>
+  </div>
+
+  <div class="reviews-section" *ngIf="product.reviews?.length > 0; else noReviews">
+    <h3>Customer Reviews</h3>
+    <div class="review-card" *ngFor="let review of product.reviews">
+      <div class="review-header">
+        <strong>{{ review.author }}</strong>
+        <span class="review-rating">⭐ {{ review.rating }}/5</span>
+      </div>
+      <p class="review-comment">{{ review.comment }}</p>
+      <p class="review-date">{{ review.date }}</p>
+    </div>
+  </div>
+
+  <ng-template #noReviews>
+    <p class="no-reviews">No reviews yet for this product.</p>
+  </ng-template>
+</div>

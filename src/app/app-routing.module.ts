@@ -1,7 +1,18 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { ProductListComponent } from './components/product-list/product-list.component';
+import { ProductDetailsComponent } from './components/product-details/product-details.component';
+import { CartComponent } from './components/cart/cart.component';
+import { NotFoundComponent } from './components/not-found/not-found.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  {path:'', component:ProductListComponent},
+  {path:'products', component:ProductListComponent},
+  {path:'product/:id', component:ProductDetailsComponent},
+  {path:'cart', component:CartComponent},
+  {path:'**', component:NotFoundComponent}
+];
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

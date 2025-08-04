@@ -1,0 +1,20 @@
+<header class="header">
+  <div class="container">
+    <h1 class="logo">🛒 E-Commerce</h1>
+
+    <nav class="nav">
+      <a routerLink="/products" class="nav-link">🛍️ Products</a>
+
+      <a routerLink="/cart" class="nav-link cart-link" title="View Cart">
+        🛒 Cart
+        <span class="cart-count">
+          {{ cartItemCount }} 
+        </span>
+      </a>
+
+      <button class="theme-toggle" (click)="toggleTheme()" [title]="currentTheme === 'light' ? 'Switch to Dark Theme' : 'Switch to Light Theme'">
+        {{ currentTheme === 'light' ? '🌙 Dark' : '☀️ Light' }}
+      </button>
+    </nav>
+  </div>
+</header>
